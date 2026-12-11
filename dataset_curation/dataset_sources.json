@@ -1,0 +1,631 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-11",
+  "default_root_windows": "C:\\RF_data",
+  "notes": [
+    "All Zenodo / Edmond MPG / OSF / BBBC / CTC / Warwick / GitHub / HuggingFace URLs below were verified live.",
+    "Unlabelled massive archives (Deep-QPI unlabelled.zip 2.4GB, NeurIPS22 train-unlabeled 15.8GB, STOmics 6.3TB, MitoEM 258GB) are intentionally excluded by default.",
+    "Datasets requiring web terms acceptance or account login (Cellpose, DeepCell TissueNet/DynamicNuclearNet, Kaggle CryoNuSeg) are clearly marked and never bypassed."
+  ],
+  "datasets": [
+    {
+      "id": "rfdetr_seg_large_pt",
+      "name": "RF-DETR-Seg Large (COCO Pretrained)",
+      "tier": "base",
+      "modality": "Pretrained_Weights",
+      "role": "Model_Weights",
+      "license": "Apache-2.0",
+      "approx_size_mb": 145,
+      "handler": "direct",
+      "extract": false,
+      "target_subdir": "pretrained",
+      "files": [
+        {
+          "url": "https://storage.googleapis.com/rfdetr/rf-detr-seg-l-ft.pth",
+          "filename": "rf-detr-seg-large.pt",
+          "size_bytes": 145055866,
+          "sha256": "ca7b7c630ba22496067cc4f034c4e70c8e47fd7adcea04c3a49aa8c1755cbe6b",
+          "md5": "275f7b094909544ed2841c94a677d07e"
+        }
+      ],
+      "notes": "Official RF-DETR-Seg Large COCO checkpoint matching learning_curve/pretrained/provenance.json. Also copy/symlink to learning_curve/pretrained/rf-detr-seg-large.pt when running Step-1 locally."
+    },
+    {
+      "id": "spacr_lcs",
+      "name": "spaCR Live-Cell Segmentation Baseline (14 sources / 11,007 FOVs)",
+      "tier": "base",
+      "modality": "BF/DIC/PhC/QPI",
+      "role": "Baseline_Pool",
+      "license": "Mixed (CC-BY / CC0 / CC-BY-NC for LIVECell & Revvity)",
+      "approx_size_mb": 5470,
+      "handler": "huggingface",
+      "extract": false,
+      "target_subdir": "spacr_lcs",
+      "hf_repo_id": "einarolafsson/live-cell-segmentation-dataset",
+      "hf_repo_type": "dataset",
+      "hf_revision": "1795a901f965202011a72c107fcd40e192c60a45",
+      "notes": "Pinned exact revision matching learning_curve/manifests/protocol.json (v4). Contains 10 Train sub-domains + 8 OOD_Test + 2 backup + 1 excluded."
+    },
+    {
+      "id": "deep_qpi_zenodo",
+      "name": "Deep-QPI (Zenodo labelled.zip only)",
+      "tier": "p0",
+      "modality": "QPI",
+      "role": "Train",
+      "license": "Public Research / CC-BY",
+      "approx_size_mb": 864,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://zenodo.org/api/records/5153251/files/labelled.zip/content",
+          "filename": "labelled.zip",
+          "size_bytes": 864446502,
+          "md5": "530761bba2b54c92315dd62702248875"
+        }
+      ],
+      "notes": "P0 QPI补缺：仅下载 labelled.zip (864MB)，跳过 unlabelled.zip (2.4GB)。按细胞系拆子域并留1-2株作QPI跨源测试。"
+    },
+    {
+      "id": "biophase_odt_shsy5y",
+      "name": "Biophase ODT 3D Volumetric Segmentation (SH-SY5Y)",
+      "tier": "p0",
+      "modality": "ODT/Holotomography",
+      "role": "Train",
+      "license": "CC-BY-4.0",
+      "approx_size_mb": 3290,
+      "handler": "direct",
+      "extract": false,
+      "files": [
+        {
+          "url": "https://zenodo.org/api/records/8188948/files/REC_SH-SY5Y_1.mat/content",
+          "filename": "REC_SH-SY5Y_1.mat",
+          "md5": "bf2ed6ccfd576a679ffe6664a095b486"
+        },
+        {
+          "url": "https://zenodo.org/api/records/8188948/files/REC_SH-SY5Y_2.mat/content",
+          "filename": "REC_SH-SY5Y_2.mat",
+          "md5": "724e11d8fa4932b78018a629cdf1fbcb"
+        },
+        {
+          "url": "https://zenodo.org/api/records/8188948/files/REC_SH-SY5Y_3.mat/content",
+          "filename": "REC_SH-SY5Y_3.mat",
+          "md5": "9edf2e5bc549b0b0827440e66c59729f"
+        },
+        {
+          "url": "https://zenodo.org/api/records/8188948/files/REC_SH-SY5Y_4.mat/content",
+          "filename": "REC_SH-SY5Y_4.mat",
+          "md5": "b31f998103d494684da4214eac50540b"
+        }
+      ],
+      "notes": "P0 ODT空白补齐：4个3D .mat 体积 (~3.29GB)，含 RECON 及 maskODTSAS / maskCellpose 3D掩膜，后续抽2D焦面切片。"
+    },
+    {
+      "id": "evican_bf_phc",
+      "name": "EVICAN (Edmond MPG, 30 adherent cell lines)",
+      "tier": "p0",
+      "modality": "BF",
+      "role": "Train",
+      "license": "CC-BY-4.0",
+      "approx_size_mb": 2937,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102910",
+          "filename": "EVICAN_train2019.zip",
+          "md5": "13be507399cba1af6c6c97cdd2b11e6c"
+        },
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102909",
+          "filename": "EVICAN_train_masks.zip",
+          "md5": "50aa7e06b6d4f2d88892ee09b84d147b"
+        },
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102911",
+          "filename": "EVICAN_val2019.zip",
+          "md5": "9095b69fdd70cb3934c7af326fd3e263"
+        },
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102908",
+          "filename": "EVICAN_val_masks.zip",
+          "md5": "a283cfcee9d81bfdefedeffb2a12268c"
+        },
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102912",
+          "filename": "EVICAN_eval2019.zip",
+          "md5": "fc51f3a2b3e644e8fc38b55f698e0b16"
+        },
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102915",
+          "filename": "instances_train2019_EVICAN2.json",
+          "md5": "a67dec02d77a6959696100483e3e2fa5"
+        },
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102916",
+          "filename": "instances_val2019_EVICAN2.json",
+          "md5": "a807fb6e4a5e78a8bf974b3a1e6fbcbd"
+        },
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102918",
+          "filename": "instances_eval2019_easy_EVICAN2.json",
+          "md5": "860e62e81d5fc944f7cc2b7fd0b81223"
+        },
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102919",
+          "filename": "instances_eval2019_medium_EVICAN2.json",
+          "md5": "90b1798148da25543b35d65740489449"
+        },
+        {
+          "url": "https://edmond.mpg.de/api/access/datafile/102917",
+          "filename": "instances_eval2019_difficult_EVICAN2.json",
+          "md5": "88a301978a4c9bb55b97797469d8c697"
+        }
+      ],
+      "notes": "P0 非酵母BF/PhC核心扩充（doi:10.17617/3.AJBV1S）。已跳过 BGblurred 派生包与重复60类JSON；注意 EVICAN 为部分标注图，抽样时需结合细胞系与标注完整度体检。"
+    },
+    {
+      "id": "cellpose_cyto_all",
+      "name": "Cellpose Public 608-Image Generalist Set (cyto)",
+      "tier": "p0",
+      "modality": "Fluo_Cyto",
+      "role": "Train",
+      "license": "HHMI Research Terms (CC-BY-NC)",
+      "approx_size_mb": 360,
+      "handler": "manual",
+      "extract": true,
+      "portal_url": "https://www.cellpose.org/dataset",
+      "expected_files": ["train.zip", "test.zip"],
+      "notes": "P0 Cellpose公开核心包：需在浏览器打开 https://www.cellpose.org/dataset 勾选同意 HHMI 条款并填邮箱下载 train.zip 与 test.zip，放入 archives\\cellpose_cyto_all\\。后续剔除非生物图（石头/水果等）。"
+    },
+    {
+      "id": "dsb2018_bbbc038",
+      "name": "DSB 2018 / BBBC038v1 (StarDist curated release)",
+      "tier": "p0",
+      "modality": "Fluo_Nuclei",
+      "role": "Train",
+      "license": "CC0",
+      "approx_size_mb": 27,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://github.com/stardist/stardist/releases/download/0.1.0/dsb2018.zip",
+          "filename": "dsb2018.zip",
+          "size_bytes": 26975232
+        }
+      ],
+      "notes": "P0 Cellpose Nuclei基石（CC0）：走 StarDist 官方 GitHub Release 免 Kaggle 登录直链，已整理为标准图像+实例mask对。"
+    },
+    {
+      "id": "tissuenet_deepcell",
+      "name": "TissueNet v1.1 (DeepCell Multiplex IF)",
+      "tier": "p0",
+      "modality": "Multiplex_IF",
+      "role": "Train",
+      "license": "DeepCell Academic / Non-Commercial",
+      "approx_size_mb": 2600,
+      "handler": "manual",
+      "extract": true,
+      "portal_url": "https://datasets.deepcell.org/data",
+      "expected_files": ["tissuenet_v1.1.zip"],
+      "notes": "P0 组织级多通道免疫荧光核心库：需在 https://datasets.deepcell.org/data 免费注册/登录并同意协议后下载 tissuenet_v1.1.zip，放入 archives\\tissuenet_deepcell\\。抽样时按6平台拆子域。"
+    },
+    {
+      "id": "cellbindb_stomics",
+      "name": "CellBinDB (Zenodo 1,044 annotated tissue images)",
+      "tier": "p0",
+      "modality": "Spatial_ssDNA",
+      "role": "Train",
+      "license": "CC0",
+      "approx_size_mb": 286,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://zenodo.org/api/records/14312044/files/CellBinDB.zip/content",
+          "filename": "CellBinDB.zip",
+          "size_bytes": 285960790,
+          "md5": "e770f1287619eb45e74d131430e20fe5"
+        },
+        {
+          "url": "https://zenodo.org/api/records/14312044/files/CellBinDB_Image_Archive.xlsx/content",
+          "filename": "CellBinDB_Image_Archive.xlsx",
+          "md5": "83e48f9827f475cb65425a3142046ff2"
+        }
+      ],
+      "notes": "P0 空间组学王牌（CC0）：仅下 Zenodo 286MB 标注包，切勿去 STOmics 下 6.3TB 原库。覆盖 Cellpose-SAM 未训的 ssDNA 模态。"
+    },
+    {
+      "id": "pannuke_he",
+      "name": "PanNuke (Warwick TIA 3 Folds, 19 Cancer Tissues)",
+      "tier": "p0",
+      "modality": "Histology_HE",
+      "role": "Train",
+      "license": "CC-BY-NC-SA-4.0",
+      "approx_size_mb": 2077,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke/fold_1.zip",
+          "filename": "fold_1.zip",
+          "size_bytes": 700275281
+        },
+        {
+          "url": "https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke/fold_2.zip",
+          "filename": "fold_2.zip",
+          "size_bytes": 658842552
+        },
+        {
+          "url": "https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke/fold_3.zip",
+          "filename": "fold_3.zip",
+          "size_bytes": 717969882
+        }
+      ],
+      "fallback_hf_repo": "RationAI/PanNuke",
+      "notes": "P0 病理H&E主力训练集（7,901 图块 / 19器官）。官方 Warwick 直链，备选 HF 镜像 RationAI/PanNuke。"
+    },
+    {
+      "id": "nuinsseg_he",
+      "name": "NuInsSeg (31 Human & Mouse Organs H&E OOD)",
+      "tier": "p0",
+      "modality": "Histology_HE",
+      "role": "OOD_Test",
+      "license": "CC-BY-4.0",
+      "approx_size_mb": 1627,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://zenodo.org/api/records/10518968/files/NuInsSeg.zip/content",
+          "filename": "NuInsSeg.zip",
+          "size_bytes": 1627428430,
+          "md5": "08f9a33e23e983d82ee93aa58e69d095"
+        }
+      ],
+      "notes": "P0 真OOD病理考场（31器官 / 665 图块 / 30,698 核）。"
+    },
+    {
+      "id": "omnipose_bacteria",
+      "name": "Omnipose Bacteria (OSF bact_phase + bact_fluor)",
+      "tier": "p0",
+      "modality": "Bacteria",
+      "role": "Train",
+      "license": "Omnipose / GPLv3 Academic",
+      "approx_size_mb": 900,
+      "handler": "osf_folder",
+      "extract": false,
+      "osf_folders": [
+        {
+          "name": "bact_phase",
+          "api_url": "https://api.osf.io/v2/nodes/xmury/files/osfstorage/62f5813e0beb5f0558b0ba6c/"
+        },
+        {
+          "name": "bact_fluor",
+          "api_url": "https://api.osf.io/v2/nodes/xmury/files/osfstorage/62f581630beb5f0558b0baa2/"
+        }
+      ],
+      "notes": "P0 微生物核心集：直接通过 OSF v2 API 递归拉取 osf.io/xmury 下的 bact_phase 与 bact_fluor（跳过 worm 与 GUI 安装包）。"
+    },
+    {
+      "id": "usiigaci_phc",
+      "name": "Usiigaci (50 finely annotated PhC NIH/3T3 frames)",
+      "tier": "p1",
+      "modality": "PhC",
+      "role": "OOD_Test",
+      "license": "MIT",
+      "approx_size_mb": 85,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://github.com/oist/Usiigaci/archive/refs/heads/master.zip",
+          "filename": "Usiigaci-master.zip"
+        }
+      ],
+      "notes": "MIT协议极Clean的PhC独立OOD测试集；解压后数据位于 Usiigaci-master/Mask R-CNN/train (45组) 与 val (5组)。"
+    },
+    {
+      "id": "darkfield_blood_kaggle",
+      "name": "Darkfield Blood / Spirochaeta Microscopy (366 images)",
+      "tier": "p1",
+      "modality": "Darkfield",
+      "role": "Train",
+      "license": "Public Research (CC0 / GitHub mirror)",
+      "approx_size_mb": 120,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://github.com/PerceptiLabs/bacteria/archive/refs/heads/main.zip",
+          "filename": "PerceptiLabs-bacteria-main.zip"
+        }
+      ],
+      "kaggle_slug": "longnguyen2306/bacteria-detection-with-darkfield-microscopy",
+      "notes": "P1 填补Darkfield空白模态（366张暗场血细胞/螺旋体及掩膜）；优先走 GitHub 免登录直链，也可从 Kaggle 获取原包。"
+    },
+    {
+      "id": "neurips22_cellseg",
+      "name": "NeurIPS 2022 CellSeg (Labeled + Tuning + Testing ONLY)",
+      "tier": "p1",
+      "modality": "Fluo_Cyto",
+      "role": "Train",
+      "license": "CC-BY-NC-ND-4.0",
+      "approx_size_mb": 5573,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://zenodo.org/api/records/10719375/files/ReadMe.md/content",
+          "filename": "ReadMe.md",
+          "md5": "159499897b2a7c5bfb84f6b48d5641bc"
+        },
+        {
+          "url": "https://zenodo.org/api/records/10719375/files/Training-labeled.zip/content",
+          "filename": "Training-labeled.zip",
+          "size_bytes": 2019645264,
+          "md5": "8eb178393f004a4634acc8fc75abfdee"
+        },
+        {
+          "url": "https://zenodo.org/api/records/10719375/files/Tuning.zip/content",
+          "filename": "Tuning.zip",
+          "size_bytes": 624621414,
+          "md5": "0b614e6a3a1cfc99ad424ce341bce12e"
+        },
+        {
+          "url": "https://zenodo.org/api/records/10719375/files/Testing.zip/content",
+          "filename": "Testing.zip",
+          "size_bytes": 2928836922,
+          "md5": "3e91a3a9f39e2af225e7e6b3ea1dc31d"
+        }
+      ],
+      "notes": "已精准避坑：仅下载有标注的 Training-labeled (2.02GB) + Tuning (0.62GB) + Testing (2.93GB)，跳过 15.8GB 的 train-unlabeled-part1/2.zip！下载后按模态拆行并与 spacr_lcs 去重。"
+    },
+    {
+      "id": "ctc_fluo_sequences",
+      "name": "CTC Fluorescence 2D+Time (MSC, GOWT1, HeLa GT)",
+      "tier": "p1",
+      "modality": "Fluo_Cyto",
+      "role": "OOD_Test",
+      "license": "CTC / CC-BY",
+      "approx_size_mb": 335,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://data.celltrackingchallenge.net/training-datasets/Fluo-C2DL-MSC.zip",
+          "filename": "Fluo-C2DL-MSC.zip",
+          "size_bytes": 76729448
+        },
+        {
+          "url": "https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DH-GOWT1.zip",
+          "filename": "Fluo-N2DH-GOWT1.zip",
+          "size_bytes": 59331035
+        },
+        {
+          "url": "https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DL-HeLa.zip",
+          "filename": "Fluo-N2DL-HeLa.zip",
+          "size_bytes": 199337935
+        }
+      ],
+      "notes": "Fluo_Cyto 真OOD测试集：只抽取 *_GT/SEG/ 金标准帧（不用 ST 或纯 TRA 帧）。"
+    },
+    {
+      "id": "cellpose_nuclei_pool",
+      "name": "Cellpose Nuclei Pool (ISBI 2009 + Extra Nuclei)",
+      "tier": "p1",
+      "modality": "Fluo_Nuclei",
+      "role": "Train",
+      "license": "HHMI Research Terms",
+      "approx_size_mb": 180,
+      "handler": "manual",
+      "extract": true,
+      "portal_url": "https://www.cellpose.org/dataset",
+      "expected_files": ["nuclei_train.zip", "nuclei_test.zip"],
+      "notes": "与 cellpose_cyto_all 同页面同意条款后下载 nuclei 包，放入 archives\\cellpose_nuclei_pool\\。体检脚本会自动与 DSB2018 / MoNuSeg 执行哈希去重。"
+    },
+    {
+      "id": "bbbc039_nuclei",
+      "name": "BBBC039 (U2OS Hoechst Fluorescence Nuclei)",
+      "tier": "p1",
+      "modality": "Fluo_Nuclei",
+      "role": "OOD_Test",
+      "license": "CC0",
+      "approx_size_mb": 81,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://data.broadinstitute.org/bbbc/BBBC039/images.zip",
+          "filename": "images.zip",
+          "size_bytes": 77915748
+        },
+        {
+          "url": "https://data.broadinstitute.org/bbbc/BBBC039/masks.zip",
+          "filename": "masks.zip",
+          "size_bytes": 2753811
+        },
+        {
+          "url": "https://data.broadinstitute.org/bbbc/BBBC039/metadata.zip",
+          "filename": "metadata.zip",
+          "size_bytes": 17816
+        }
+      ],
+      "notes": "CC0 高内涵荧光核 OOD 基准（200图）。注意 BBBC039 masks.zip 的 PNG 为按颜色编码的独立核，需按独立通道/连通域解码为实例标签。"
+    },
+    {
+      "id": "dynamicnuclearnet",
+      "name": "DynamicNuclearNet (DeepCell Live-Cell Nuclei)",
+      "tier": "p1",
+      "modality": "Fluo_Nuclei",
+      "role": "Train",
+      "license": "DeepCell Academic / Non-Commercial",
+      "approx_size_mb": 2000,
+      "handler": "manual",
+      "extract": true,
+      "portal_url": "https://datasets.deepcell.org/data",
+      "expected_files": ["DynamicNuclearNet-segmentation-v1_0.zip"],
+      "notes": "在 https://datasets.deepcell.org/data 登录后下载 DynamicNuclearNet 分割包，放入 archives\\dynamicnuclearnet\\。"
+    },
+    {
+      "id": "monuseg_he",
+      "name": "MoNuSeg 2018 (HuggingFace RationAI/MoNuSeg)",
+      "tier": "p1",
+      "modality": "Histology_HE",
+      "role": "Train",
+      "license": "CC-BY-NC-SA",
+      "approx_size_mb": 160,
+      "handler": "huggingface",
+      "extract": false,
+      "hf_repo_id": "RationAI/MoNuSeg",
+      "hf_repo_type": "dataset",
+      "hf_revision": "main",
+      "portal_url": "https://monuseg.grand-challenge.org/Data/",
+      "notes": "免登录直下 RationAI/MoNuSeg（30训+14测，1000x1000 H&E 密集核）。亦可从 Grand Challenge 获取原始 XML+TIF。"
+    },
+    {
+      "id": "cryonuseg_he",
+      "name": "CryoNuSeg (10 Human Cryosectioned H&E Organs)",
+      "tier": "p1",
+      "modality": "Histology_HE",
+      "role": "OOD_Test",
+      "license": "CC-BY-NC-SA-4.0",
+      "approx_size_mb": 30,
+      "handler": "kaggle",
+      "extract": true,
+      "kaggle_slug": "ipateam/segmentation-of-nuclei-in-cryosectioned-he-images",
+      "portal_url": "https://www.kaggle.com/datasets/ipateam/segmentation-of-nuclei-in-cryosectioned-he-images",
+      "notes": "冰冻切片抗伪影 OOD 测试集（30图 / 10器官）。若本机已配置 kaggle.json 将自动下载，否则按 MANUAL_DOWNLOADS.md 放入 archives\\cryonuseg_he\\。"
+    },
+    {
+      "id": "raabin_bccd_smear",
+      "name": "Raabin-WBC Nucleus/Cytoplasm GT (+ BCCD Reference)",
+      "tier": "p1",
+      "modality": "Cytology_Smear",
+      "role": "Train",
+      "license": "Public Research / MIT (BCCD)",
+      "approx_size_mb": 800,
+      "handler": "http_dir",
+      "extract": true,
+      "dir_url": "https://dl.raabindata.com/Index%20of%20WBC%20Data/Index%20of%20WBC%20nucleus_cytoplasm_GT/",
+      "portal_url": "https://raabindata.com/",
+      "extra_direct_files": [
+        {
+          "url": "https://github.com/Shenggan/BCCD_Dataset/archive/refs/heads/master.zip",
+          "filename": "BCCD_Dataset-master.zip"
+        }
+      ],
+      "notes": "以像素级掩膜完善的 Raabin-WBC nucleus_cytoplasm_GT 为主（BCCD原版仅检测框，附作参考）。若 dl.raabindata.com 响应超时，可浏览器打开 https://raabindata.com/ 手动下载到 archives\\raabin_bccd_smear\\。"
+    },
+    {
+      "id": "deepbacs_bacteria",
+      "name": "DeepBacs (Mixed + E. coli BF + B. subtilis + S. aureus)",
+      "tier": "p1",
+      "modality": "Bacteria",
+      "role": "OOD_Test",
+      "license": "CC-BY-4.0",
+      "approx_size_mb": 662,
+      "handler": "direct",
+      "extract": true,
+      "files": [
+        {
+          "url": "https://zenodo.org/api/records/5551009/files/DeepBacs_Data_Segmentation_StarDist_MIXED_dataset.zip/content",
+          "filename": "DeepBacs_MIXED_dataset.zip",
+          "size_bytes": 41279680,
+          "md5": "33f877551c38ead1e75884e63ef33094"
+        },
+        {
+          "url": "https://zenodo.org/api/records/5550935/files/DeepBacs_Data_Segmentation_E.coli_Brightfield_dataset.zip/content",
+          "filename": "DeepBacs_Ecoli_Brightfield_dataset.zip",
+          "size_bytes": 555568617,
+          "md5": "f1b0058c939c3d57f45e11a5c816d52f"
+        },
+        {
+          "url": "https://zenodo.org/api/records/5550968/files/DeepBacs_Data_Segmentation_B.subtilis_FtsZ_dataset.zip/content",
+          "filename": "DeepBacs_Bsubtilis_FtsZ_dataset.zip",
+          "size_bytes": 47647998,
+          "md5": "567a6b8b10508d36bf9021111c33aef3"
+        },
+        {
+          "url": "https://zenodo.org/api/records/5550933/files/DeepBacs_Data_Segmentation_Staph_Aureus_dataset.zip/content",
+          "filename": "DeepBacs_Staph_Aureus_dataset.zip",
+          "size_bytes": 17448442,
+          "md5": "fadad8f36dde6cb1e9d2919c23ca9115"
+        }
+      ],
+      "notes": "微生物独立测试/补充菌种集：4个官方 Zenodo 2D 数据包（跳过108MB预训练模型包）。"
+    },
+    {
+      "id": "plantseg_root_2d",
+      "name": "PlantSeg Arabidopsis Ovules & Lateral Root Primordia (OSF uzq3w)",
+      "tier": "p1",
+      "modality": "Plant_Confocal",
+      "role": "Train",
+      "license": "CC-BY-4.0 / MIT",
+      "approx_size_mb": 2254,
+      "handler": "osf_folder",
+      "extract": false,
+      "osf_folders": [
+        {
+          "name": "ovules_val",
+          "api_url": "https://api.osf.io/v2/nodes/xp5uf/files/osfstorage/"
+        },
+        {
+          "name": "lrp_val",
+          "api_url": "https://api.osf.io/v2/nodes/vs6gb/files/osfstorage/"
+        },
+        {
+          "name": "ovules_train",
+          "api_url": "https://api.osf.io/v2/nodes/x9yns/files/osfstorage/",
+          "optional_large": true
+        },
+        {
+          "name": "lrp_train",
+          "api_url": "https://api.osf.io/v2/nodes/9x3g2/files/osfstorage/",
+          "optional_large": true
+        }
+      ],
+      "notes": "植物细胞壁3D共聚焦 .h5 体积（含 raw + label 键，后续抽2D切片）。默认下载全部 2.25GB；加 --compact-3d 时仅下 ovules_val + lrp_val (~418MB，已足够抽数百张2D切面)。"
+    },
+    {
+      "id": "lizard_he",
+      "name": "Lizard / CoNIC Colon H&E Nuclei (Backup)",
+      "tier": "backup",
+      "modality": "Histology_HE",
+      "role": "Backup",
+      "license": "CC-BY-NC-SA",
+      "approx_size_mb": 3000,
+      "handler": "kaggle",
+      "extract": true,
+      "kaggle_slug": "aadimator/conic-challenge-dataset",
+      "portal_url": "https://www.kaggle.com/datasets/aadimator/conic-challenge-dataset",
+      "notes": "备用/观察（结肠单器官超大库 ~500k 核），默认不下载；需启用时加 --include-backup。"
+    },
+    {
+      "id": "mitoem_cem_em",
+      "name": "MitoEM / CEM-MitoLab Volume EM (Backup, ~258GB)",
+      "tier": "backup",
+      "modality": "EM",
+      "role": "Backup",
+      "license": "Public Research",
+      "approx_size_mb": 258000,
+      "handler": "manual",
+      "extract": false,
+      "portal_url": "https://mitoem.grand-challenge.org/",
+      "notes": "备用/观察：全库约 258GB，现阶段不建议下载；仅当决定支持电镜细胞器时手动拉取小切片。"
+    },
+    {
+      "id": "lab_mesoqpi_ood",
+      "name": "Lab MesoQPI (Local In-House QPI OOD Benchmark)",
+      "tier": "local",
+      "modality": "QPI",
+      "role": "OOD_Test",
+      "license": "Internal / Lab",
+      "approx_size_mb": 0,
+      "handler": "local",
+      "local_path": "F:\\2026_MesoQPI\\image",
+      "notes": "实验室本机私密资产，不下载也不上传公开仓库；体检脚本可通过 --lab-qpi-dir 可选扫描。"
+    }
+  ]
+}
