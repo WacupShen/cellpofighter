@@ -1,0 +1,2 @@
+Training samples drawn with the current settings (8 per source; EMPTY_REDRAWS=0, MAX_CELLS_PER_TILE=140)
+  revvity_brightfield                without any cell  0.0% (cells smaller / larger than 85 px: 0% / 0%); cells per sample 2-7-21 (min-median-max); redrawn 0

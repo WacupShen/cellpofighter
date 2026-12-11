@@ -1,0 +1,23 @@
+Quick start / 快速开始 (2026-12-08 Step 1 Per-Subdomain Doubling Design)
+
+Full pinned spaCR data (14 sources, 11,007 fields) and verified official COCO weights are included.
+Python/CUDA dependencies still need installation. Read README_CN.txt or README_EN.txt.
+
+10 homogeneous training sub-domains across 8 sources (BF/DIC/PhC/QPI), 6 nested doubling levels
+targeting 25, 50, 100, 200, 400, 800 whole-field cells per sub-domain (504x504 crops, 252 px overlap):
+- Level  25:  392 total cells /  25 images
+- Level  50:  594 total cells /  39 images
+- Level 100: 1109 total cells /  71 images
+- Level 200: 2057 total cells / 124 images
+- Level 400: 4047 total cells / 239 images
+- Level 800: 7825 total cells / 415 images (bbbc030_dic caps at all 36 fields = 489 cells)
+
+Multi-modality Cross-Dataset OOD Test (5 held-out CTC sources, 213 fields across BF, DIC, PhC):
+  ctc_bf_hsc_brightfield, ctc_bf_musc_brightfield, ctc_dic_hela, ctc_phc_psc, ctc_phc_u373
+Held out completely from training, checkpoint selection, and threshold tuning; evaluated automatically
+after `dev` using the frozen `dev` threshold (`group=cross_test`). `bbbc009_dic` is excluded (4.3 px).
+
+Windows: run setup.ps1 with Python 3.11, then START_WINDOWS.cmd.
+Linux: PYTHON=python3.11 bash setup.sh; bash run_first_pass.sh.
+School A100 SLURM (A100q): bash submit_first_pass_parallel.sh (or sbatch run.sbatch ...).
+Use a fresh `--out` directory on the cluster (changed `protocol_hash`).

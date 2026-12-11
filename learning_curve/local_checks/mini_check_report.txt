@@ -1,0 +1,5 @@
+train: 800 slots per epoch (each a fresh 264-px sample of a random training field of its source): revvity_brightfield 800 slots / 1 fields
+valid: 6 264-px tiles; 34 cells, cells per tile 2-4-13, 0 without cells
+RF-DETR not installed here: its loader was not checked
+
+RESULT: OK

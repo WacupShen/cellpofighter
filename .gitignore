@@ -1,0 +1,35 @@
+# Large datasets & raw imagery
+learning_curve/data/*
+!learning_curve/data/PUT_spacr_lcs_HERE.txt
+data/
+
+# Model weights & binaries (>50MB / runtime exports)
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Microscopy image/mask files
+*.tif
+*.tiff
+*.svs
+*.nd2
+*.czi
+
+# Training runs & caches
+runs/
+outputs/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+~$*
+.DS_Store
+Thumbs.db

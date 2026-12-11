@@ -1,0 +1,94 @@
+--- draft_original/run.py
++++ draft_engine.py
+@@ -514,8 +514,8 @@
+             log(f"  {len(out)} fields ({time.time() - t0:.0f} s)")
+     if not out:
+         raise SystemExit(f"store/{source}: no usable field. " + "; ".join(problems[:5]))
+-    diam_ok = [r["diameter"] for r in out if r["n_cells"] > 0]
+-    src_med = float(np.median(diam_ok)) if diam_ok else 30.0
++    diam_ok = [r["diameter"] for r in out if r["n_cells"] > 0 and r["split"] == "train"]
++    src_med = 30.0  # neutral fallback; selected training fields are handled by the wrapper
+     for r in out:
+         if r["n_cells"] == 0:
+             r["diameter"], r["diameter_from"] = round(src_med, 3), "source_median (no cells)"
+@@ -936,6 +936,8 @@
+ 
+     def __init__(self, table_path, store_base):
+         t = json.loads(Path(table_path).read_text())
++        self.visit_dir = t.get("visit_dir")
++        self._visit_handle = None
+         self.fields = t["fields"]
+         self.by_source = t["sources"]
+         self.slot_source = {int(k): v for k, v in t["images"].items()}
+@@ -944,11 +946,16 @@
+         self._pid = None
+         self.calls = 0
+ 
++    def __getstate__(self):
++        state = dict(self.__dict__)
++        state.update(_cache=None, _pid=None, _visit_handle=None)
++        return state
++
+     def _setup(self):
+         import torch
+         if self._pid != os.getpid():
+             self._pid = os.getpid()
+-            self._rng = np.random.default_rng([int(torch.initial_seed()) % (2 ** 63), os.getpid()])
++            self._rng = np.random.default_rng([int(torch.initial_seed()) % (2 ** 63)])
+             self._gen = torch.Generator().manual_seed(int(self._rng.integers(2 ** 62)))
+             self._cache = _FieldCache(self.store_base)
+ 
+@@ -956,6 +963,11 @@
+         self._setup()
+         uids = self.by_source[source]
+         f = self.fields[uids[int(self._rng.integers(len(uids)))]]
++        if self.visit_dir:
++            if self._visit_handle is None:
++                Path(self.visit_dir).mkdir(parents=True, exist_ok=True)
++                self._visit_handle = (Path(self.visit_dir) / f"worker_{os.getpid()}.jsonl").open("a", encoding="utf8", buffering=1)
++            self._visit_handle.write(json.dumps({"uid": f["uid"], "source": source}) + "\n")
+         x, lab, area = self._cache.get(f)
+         xt, lab_t, info = augment(x, lab, area, f["diameter"], self._rng, self._gen)
+         return f, xt, lab_t, info
+@@ -1208,7 +1220,7 @@
+                if not (sel.store_base / f["image"]).exists() or not (sel.store_base / f["labels"]).exists()]
+     if missing:
+         bad.append(f"train: {len(missing)} fields missing in the store, e.g. {missing[0]}")
+-    w(f"train: {len(d['images'])} slots per epoch (each a fresh 504-px sample of a random training field of its "
++    w(f"train: {len(d['images'])} slots per epoch (each a fresh {C.TILE}-px sample of a random training field of its "
+       f"source): " + ", ".join(f"{k} {v} slots / {len(t['sources'][k])} fields" for k, v in sorted(per.items())))
+     # validation tiles
+     for split in ("valid",):
+@@ -1240,7 +1252,7 @@
+             if occ.max() > 1:
+                 bad.append(f"{split} {fn}: cells overlap")
+         n_cells = np.array(n_cells)
+-        w(f"{split}: {len(d['images'])} 504-px tiles; {len(d['annotations'])} cells, cells per tile "
++        w(f"{split}: {len(d['images'])} {C.TILE}-px tiles; {len(d['annotations'])} cells, cells per tile "
+           f"{n_cells.min()}-{int(np.median(n_cells))}-{n_cells.max()}, {int((n_cells == 0).sum())} without cells")
+         if n_cells.max() > C.MAX_CELLS_PER_TILE:
+             bad.append(f"valid: a tile has {n_cells.max()} cells > MAX_CELLS_PER_TILE")
+@@ -1431,7 +1443,7 @@
+         return "?"
+ 
+ 
+-def train(sel, a):
++def draft_train_unused(sel, a):
+     if a.gpu is not None and not a.cpu:
+         os.environ["CUDA_VISIBLE_DEVICES"] = a.gpu
+     n_cpu = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)
+@@ -2068,7 +2080,7 @@
+ 
+ 
+ # =============================================================================================
+-def main(argv=None):
++def draft_cli_unused(argv=None):
+     a = parse_args(argv)
+     sel = Sel(a)
+     if a.part == "build":
+@@ -2087,4 +2099,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    raise SystemExit("Use learning_curve.py; the unguarded draft CLI is disabled.")

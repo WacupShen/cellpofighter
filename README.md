@@ -1,0 +1,39 @@
+# cellpofighter
+
+基于 **RF-DETR-Seg Large** 开发的全模态通用生物显微细胞实例分割模型，目标是对标并超越 **Cellpose / Cellpose-SAM**（在共同模态追求精度与速度平衡，在 **QPI / ODT / 空间转录组 ssDNA / 植物细胞壁 / 真 OOD 病理与显微序列** 等场景实现反超）。
+
+> **新远程会话接手请先阅读 [`HANDOFF.md`](./HANDOFF.md)**：其中包含完整项目脉络、正在集群运行的 Step-1 学习曲线协议、已完成的 264 px 实验诊断、16 模态数据集收集/配额/去重策略，以及下一步工作清单。
+
+## 仓库结构
+
+```text
+cellpofighter/
+├── README.md                                  # 项目总览
+├── HANDOFF.md                                 # 远程会话交接手册（核心上下文、参数、决策与待办）
+├── .gitignore                                 # 忽略原始图像、大模型权重(.pt/.pth)、压缩包等
+├── learning_curve/                            # Step-1 学习曲线 v4 (504 px) 完整代码与配置
+│   ├── learning_curve.py / lc_plan.py / ...   # 分层嵌套采样 + 训练 + 跨源 OOD 评测主代码
+│   ├── manifests/                             # 25/50/100/200/400/800 子集清单、protocol.json、OOD清单
+│   ├── pretrained/provenance.json             # rf-detr-seg-large.pt 官方下载源与 SHA-256 校验信息
+│   ├── vendor/rfdetr-1.11.2-py3-none-any.whl  # 离线安装包
+│   ├── draft_original/                        # 原始参考草稿与参数基线
+│   ├── local_checks/                          # 本地数据流与增强预览检查输出
+│   └── run.sbatch / setup.sh / ...            # 集群 SLURM 提交与环境配置脚本
+├── experiments/
+│   └── 20261126_264px_learning_curve/         # Round-0 (264 px, 100..800/模态) 结果与诊断
+│       ├── ANALYSIS.md                        # 定量结论与 LIVECell 尺度/OOD 崩溃根因分析
+│       ├── learning_curve_runs.csv            # 各步长汇总指标
+│       ├── learning_curve_sources.csv         # 分数据源指标明细
+│       └── *.png                              # 学习曲线与训练诊断图
+└── dataset_curation/                          # 全模态 16 模态数据集收集与配额管理
+    ├── 全模态细胞分割数据集收集与子域配额登记表.xlsx  # 5 表联动交互模板（含 46 个数据源与缺口矩阵）
+    ├── multimodal_dataset_registry.csv        # 46 行全模态登记表 CSV 镜像
+    ├── preview_workbook.pdf                   # 登记表排版与矩阵预览
+    └── build_curation_template.py / make_spec.py / build_workbook.ps1  # 登记表可复现生成脚本
+```
+
+## 远程环境恢复大文件指引
+
+1. **基础无标记数据集 `spacr_lcs`**：在远程机器重新下载 `spacr_lcs`（固定 revision `1795a901f965202011a72c107fcd40e192c60a45`，共 14 来源 / 11,007 视野），放到 `learning_curve/data/spacr_lcs` 或运行训练/检查时传入 `--data /path/to/spacr_lcs`。
+2. **COCO 预训练权重 `rf-detr-seg-large.pt`**：查看 [`learning_curve/pretrained/provenance.json`](./learning_curve/pretrained/provenance.json)（源 URL：`https://storage.googleapis.com/rfdetr/rf-detr-seg-l-ft.pth`，145,055,866 bytes，SHA-256 `ca7b7c630ba22496067cc4f034c4e70c8e47fd7adcea04c3a49aa8c1755cbe6b`），下载并保存为 `learning_curve/pretrained/rf-detr-seg-large.pt`。
+3. **自采内部 QPI 数据（`Lab MesoQPI`）**：保留在实验室本地存储用于真跨设备 OOD 对比评测，不上传公开仓库。

@@ -1,0 +1,39 @@
+{
+  "original_files": {
+    "config.py": "434cde63a7c8debf79d169bb6a903509bd14c811e3755b5e8766646db92c99e0",
+    "README.md": "0a6b121fc70d7fdf0ebfc2cf6e57d11141ca0756a8a31661615c13b256113f7a",
+    "requirements.txt": "22a771e5126dc54b668d6d1bfce48a715fc868632bd568f4dc440887139a3bb7",
+    "run.py": "c75ecd93baaa45f7d9ff20fb4b7ff5a51881bd5210afb02f98e5eb16917bd755",
+    "run.sbatch": "34ea55b843e4f10e18ee6836337d27b7522cc1996d8909f6097d2e47e5f2959f"
+  },
+  "approved_changes": {
+    "crop": 264,
+    "lr": 0.0001,
+    "lr_encoder": 0.00015,
+    "cell_levels": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "modalities": [
+      "BF",
+      "DIC",
+      "PhC",
+      "QPI"
+    ],
+    "selection": "nested whole-field multi-source-balanced group-interleaved per modality targeting 100..800 cells",
+    "sampling": "equal weight per modality (25% each of 800 samples/epoch); equal weight per source within modality",
+    "psc": "held out all four fields"
+  },
+  "engineering_changes": [
+    "132 px inference overlap",
+    "reproducible worker seeds without PID",
+    "training-only empty-field diameter fallback",
+    "guarded checkpoint and evaluation stages"
+  ]
+}

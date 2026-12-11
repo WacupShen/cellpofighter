@@ -1,0 +1,9 @@
+./vendor/rfdetr-1.11.2-py3-none-any.whl[train,augment]
+numpy<3
+opencv-python-headless
+tifffile
+imagecodecs
+pycocotools
+scipy
+matplotlib
+tensorboard

@@ -1,0 +1,15 @@
+The supplied draft is preserved under draft_original; its copyright and provenance
+remain with its original authors. Adaptation details are in draft_changes.diff and
+provenance.json. Distribution is for the user's research collaboration.
+
+The draft's augmentation implementation attributes Cellpose code (MouseLand/cellpose),
+Copyright Howard Hughes Medical Institute and authors, BSD-3-Clause. The official
+Cellpose license is included separately as CELLPOSE_LICENSE.txt.
+
+The unmodified official RF-DETR Python wheel is under vendor/ and contains its own
+Apache 2.0 license and notices. This package does not include unofficial RF weights.
+
+Dataset: einarolafsson/live-cell-segmentation-dataset, pinned revision
+1795a901f965202011a72c107fcd40e192c60a45. This is a collection of multiple public
+sources, not a newly relicensed dataset. See data/spacr_lcs/SOURCES.md and README.md
+for the original attribution and source-specific licensing conditions.

@@ -1,0 +1,9 @@
+# rfdetr env (you have it). Check / complete with:  pip install -r requirements.txt
+rfdetr[train,augment]==1.11.2     # run.py train stops with any other version (it replaces RF-DETR's training transform)
+numpy
+tifffile
+imagecodecs                       # compressed TIFFs
+pycocotools
+# opencv: if  python -c "import cv2"  fails, also:  pip install opencv-python-headless
+tensorboard                       # optional: training curves (run.py uses it when it is installed)
+# The baseline (stock Cellpose-SAM) runs in its own env: bash setup_cellpose_env.sh

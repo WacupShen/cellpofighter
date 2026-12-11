@@ -1,0 +1,8 @@
+Completed evaluation summaries: 32 aggregate rows; training plots: 8.
+No point is drawn for an unfinished run. Error bars show training-seed SD only.
+Design: 4 modalities (BF, DIC, PhC, QPI) each target 100..800 whole-field nested cells (step 100; 8 levels total).
+Online sampling uses equal weight per modality (25% = 200 of 800 samples/epoch each), split equally across sources within each modality.
+Primary curves: equal-source macro metrics against native public masks; draft-cleaned reference is supplementary.
+The original validation split covers 8 of the 13 training sources. Sources without validation are not silently given training images as validation.
+PSC (ctc_phc_psc, 4 fields) is held out completely and evaluated only by the explicit final command.
+Review per-modality and per-source results, actual sampled-image coverage, augmentation previews, native-scale small-object recall and large-object seam errors before choosing the next experiment.

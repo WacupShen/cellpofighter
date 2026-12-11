@@ -1,0 +1,63 @@
+{
+  "zip": "F:\\2026_MesoQPI\\image\\261126\\RFDETR_spaCR_LearningCurve_FULL_20261126.zip",
+  "bytes": 5887706611,
+  "sha256": "3e6fed695bf0261dbef8e3cb84f8562eb2724ae6b5e594f0c71563d0359cd4bd",
+  "zip_entries": 22072,
+  "protocol_version": 4,
+  "protocol_hash": "dc7f7ccff4beb521b9ffeb1bd4dfffc47d8aee93815659d2233ebe2495346515",
+  "design": "Step 1 per-subdomain doubling (25, 50, 100, 200, 400, 800) with 5-source multi-modality cross_test",
+  "crop": 504,
+  "inference_overlap": 252,
+  "train_subdomains": [
+    "yeaz_brightfield",
+    "revvity_brightfield",
+    "yeast_microstructures_brightfield",
+    "bbbc030_dic",
+    "yeaz_phase",
+    "deepsea_phase",
+    "livecell_A172",
+    "livecell_BV2",
+    "livecell_SKOV3",
+    "qpi_phase_adherent"
+  ],
+  "train_sources": [
+    "bbbc030_dic",
+    "deepsea_phase",
+    "livecell_phase",
+    "qpi_phase_adherent",
+    "revvity_brightfield",
+    "yeast_microstructures_brightfield",
+    "yeaz_brightfield",
+    "yeaz_phase"
+  ],
+  "cross_test_sources": [
+    "ctc_bf_hsc_brightfield",
+    "ctc_bf_musc_brightfield",
+    "ctc_dic_hela",
+    "ctc_phc_psc",
+    "ctc_phc_u373"
+  ],
+  "cross_test_reserved_fields": 213,
+  "excluded_sources": [
+    "bbbc009_dic"
+  ],
+  "expected_train_images": {
+    "25": 25,
+    "50": 39,
+    "100": 71,
+    "200": 124,
+    "400": 239,
+    "800": 415
+  },
+  "expected_train_cells": {
+    "25": 392,
+    "50": 594,
+    "100": 1109,
+    "200": 2057,
+    "400": 4047,
+    "800": 7825
+  },
+  "zip_crc_and_expected_files_passed": true,
+  "full_gpu_training_executed_locally": false,
+  "elapsed_seconds": 29.49
+}
