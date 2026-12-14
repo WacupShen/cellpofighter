@@ -1,7 +1,7 @@
 # cellpofighter 项目交接与上下文恢复手册 (HANDOFF)
 
-> 最后整理时间：2026-12-12  
-> 本文件面向新远程电脑上的后续会话：请 AI 助手首先通读本文件与 `dataset_curation/multimodal_dataset_registry.csv`、`learning_curve/manifests/protocol.json`，即可无缝继续开发。
+> 最后整理时间：2026-12-14  
+> **本地 Windows 全面接手请优先阅读最新迁移手册 [`LOCAL_MIGRATION_HANDOFF.md`](./LOCAL_MIGRATION_HANDOFF.md)**（包含 2026-12-14 最新下载/体检工具链、Cellpose-SAM 训练集核对纠偏与 Phase 1–5 完整路线图）。本文件保留初始背景、Step-1 协议细节与早期决策记录。
 
 ---
 

@@ -2,14 +2,15 @@
 
 基于 **RF-DETR-Seg Large** 开发的全模态通用生物显微细胞实例分割模型，目标是对标并超越 **Cellpose / Cellpose-SAM**（在共同模态追求精度与速度平衡，在 **QPI / ODT / 空间转录组 ssDNA / 植物细胞壁 / 真 OOD 病理与显微序列** 等场景实现反超）。
 
-> **新远程会话接手请先阅读 [`HANDOFF.md`](./HANDOFF.md)**：其中包含完整项目脉络、正在集群运行的 Step-1 学习曲线协议、已完成的 264 px 实验诊断、16 模态数据集收集/配额/去重策略，以及下一步工作清单。
+> **本地 Windows 全面接手请先阅读 [`LOCAL_MIGRATION_HANDOFF.md`](./LOCAL_MIGRATION_HANDOFF.md)**（2026-12-14 最新迁移交接手册，含本机 `C:\RF_data` 工具链、Cellpose-SAM 核对纠偏与 Phase 1–5 路线图）；早期背景与协议脉络见 [`HANDOFF.md`](./HANDOFF.md)。
 
 ## 仓库结构
 
 ```text
 cellpofighter/
 ├── README.md                                  # 项目总览
-├── HANDOFF.md                                 # 远程会话交接手册（核心上下文、参数、决策与待办）
+├── LOCAL_MIGRATION_HANDOFF.md                 # 本地全面接手与迁移手册（2026-12-14 最新主入口）
+├── HANDOFF.md                                 # 早期项目交接手册（核心上下文、参数与初始调研记录）
 ├── .gitignore                                 # 忽略原始图像、大模型权重(.pt/.pth)、压缩包等
 ├── learning_curve/                            # Step-1 学习曲线 v4 (504 px) 完整代码与配置
 │   ├── learning_curve.py / lc_plan.py / ...   # 分层嵌套采样 + 训练 + 跨源 OOD 评测主代码
